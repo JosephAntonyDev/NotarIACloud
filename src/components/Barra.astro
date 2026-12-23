@@ -11,6 +11,7 @@ import { secciones } from '../data/sitio';
     <a class="boton" href="#contacto"><span>Agendar&nbsp;</span>demostración</a>
   </div>
 </header>
+<script is:inline>document.querySelector('.barra').dataset.portada = '';</script>
 
 <style>
   .barra { position: sticky; top: 0; z-index: 50; }
@@ -18,6 +19,15 @@ import { secciones } from '../data/sitio';
   .inicio { display: flex; align-items: center; margin-right: auto; color: #fff; text-decoration: none; }
   .boton { align-self: center; min-height: 44px; margin-left: 28px; padding-inline: 18px; font-size: 16px; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.55); }
   .boton:hover { background: #fff; color: var(--guinda); }
+
+  /* Mientras se ve el botón de la portada, este espera: uno solo a la vez. */
+  .boton { transition: background 0.2s, color 0.2s, opacity 0.25s, visibility 0.25s; }
+  nav { transition: translate 0.45s var(--suave); }
+  [data-portada] .boton { opacity: 0; visibility: hidden; }
+  @media (min-width: 861px) {
+    .boton { width: 214px; }
+    [data-portada] nav { translate: calc(242px + clamp(14px, 1.6vw, 24px)); }
+  }
 
   /* La ruta en pequeño: la línea se pinta hasta donde va la lectura. */
   nav { display: flex; }
@@ -49,6 +59,8 @@ import { secciones } from '../data/sitio';
       if (i === va) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
   };
+  new IntersectionObserver(([e]) => document.querySelector('.barra')!.toggleAttribute('data-portada', e.isIntersecting), { rootMargin: '-72px 0px 0px' })
+    .observe(document.querySelector('.portada .llamada')!);
   addEventListener('scroll', marcar, { passive: true });
   addEventListener('resize', marcar);
   marcar();

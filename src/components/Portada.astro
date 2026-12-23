@@ -13,10 +13,16 @@ const pasos = [
 ---
 <section class="portada en-guinda" id="inicio">
   <div class="marco">
-    <h1>Sepa en qué va cada escritura.</h1>
-    <div class="bajada">
-      <p>NotarIA Cloud es el sistema donde su notaría lleva sus expedientes: qué falta, quién lo tiene y en qué paso va.</p>
-      <a class="boton claro" href="#contacto">Agendar demostración</a>
+    <div class="cabeza">
+      <h1>Sepa en qué va <br />cada escritura.</h1>
+      <div class="bajada">
+        <p class="lema">Qué falta, quién la tiene y qué sigue.</p>
+        <p>NotarIA Cloud es el sistema de expedientes para notarías.</p>
+        <a class="llamada" href="#contacto">
+          <span><b>Véalo con un expediente suyo</b> Demostración de 30 minutos</span>
+          <i aria-hidden="true"><svg viewBox="0 0 32 24"><path d="M2 12h27M19.5 2.5 29 12l-9.5 9.5" /></svg></i>
+        </a>
+      </div>
     </div>
 
     <div class="ruta" data-paso="1" data-nota="1" role="group" aria-label="Ejemplo: siga una escritura por sus cuatro pasos">
@@ -72,11 +78,26 @@ const pasos = [
     --w: max(150px, min(var(--util) * 0.25, (81svh - 205px - var(--titular)) / 1.5));
   }
   .marco { min-height: calc(100svh - var(--barra)); display: flex; flex-direction: column; padding-top: clamp(28px, 5svh, 60px); }
-  /* En escritorio ocupa un solo renglón, tan ancho como la ruta. */
-  h1 { font-size: var(--titular); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
-  .bajada { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; margin-top: clamp(18px, 3.2svh, 34px); }
-  .bajada .boton { justify-self: start; }
-  .bajada p { max-width: 31em; padding-right: 32px; font-size: clamp(1.12rem, 1.45vw, 1.35rem); line-height: 1.45; color: var(--rosa); }
+  /* El título a la izquierda; a la derecha, lo que lo explica y el botón, juntos. */
+  .cabeza { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(40px, 7vw, 132px); align-items: end; }
+  h1 { font-size: calc(var(--util) * 0.086); line-height: 0.94; letter-spacing: -0.03em; white-space: nowrap; }
+  .bajada p { font-size: clamp(1.06rem, 1.25vw, 1.2rem); line-height: 1.4; color: var(--rosa); }
+  .bajada .lema { margin-bottom: 6px; font: 540 clamp(1.6rem, 2.3vw, 2.2rem)/1.12 var(--titulo); letter-spacing: -0.01em; color: #fff; }
+
+  /* ---------- El botón ---------- */
+  .llamada { position: relative; z-index: 3; overflow: hidden; display: inline-flex; align-items: stretch; margin-top: clamp(16px, 2.4svh, 24px); border-radius: 6px; background: var(--dorado); color: var(--guinda-hondo); text-decoration: none; box-shadow: 0 16px 28px -14px rgb(38 1 0 / 0.85); transition: background 0.25s, translate 0.25s var(--suave), box-shadow 0.25s; }
+  .llamada span { padding: 13px 26px 14px 24px; font-size: 16px; line-height: 1.35; }
+  .llamada b { display: block; font: 600 clamp(1.4rem, 1.75vw, 1.7rem)/1.15 var(--titulo); letter-spacing: -0.01em; }
+  .llamada i { flex: none; display: grid; place-items: center; width: 74px; margin: 6px; border-radius: 3px; background: var(--guinda-hondo); overflow: hidden; }
+  .llamada svg { width: 32px; fill: none; stroke: var(--dorado); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .llamada:hover { background: #fff; translate: 0 -2px; box-shadow: 0 22px 34px -14px rgb(38 1 0 / 0.9); }
+  .llamada:active { translate: 0 1px; }
+  .llamada:hover svg { animation: salir 0.55s cubic-bezier(0.6, 0, 0.2, 1); }
+  /* Cuando la escritura queda sellada, la luz pasa una vez por el botón: es lo que sigue. */
+  .llamada::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.85) 50%, transparent 62%); translate: -110% 0; pointer-events: none; }
+  .portada:has([data-sello]) .llamada::after { animation: destello 1s 0.7s ease-in-out; }
+  @keyframes salir { 45% { transform: translateX(56px); } 46% { transform: translateX(-56px); } }
+  @keyframes destello { to { translate: 110% 0; } }
 
   /* ---------- La ruta ---------- */
   .ruta { container-type: inline-size; margin-top: auto; padding-top: calc(var(--w) * 0.55); --viaje: 1.15s; --curva: cubic-bezier(0.62, 0, 0.18, 1); }
@@ -169,13 +190,19 @@ const pasos = [
   /* De pie, los pasos quedan más juntos que la carpeta: se reparte el espacio que sobra. */
   @media (max-width: 1000px) and (max-aspect-ratio: 1) {
     .marco { min-height: min(100svh - var(--barra), max(118vw, 720px)); }
+    .cabeza { grid-template-columns: minmax(0, 1fr); row-gap: 22px; }
+    h1 { font-size: calc(var(--util) * 0.145); }
     .portada { --w: calc(var(--util) * 0.34); }
   }
   @media (max-width: 640px) {
-    h1 { font-size: clamp(2.9rem, 14.2vw, 5.6rem); line-height: 0.94; white-space: normal; }
-    .bajada { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-    .bajada p { padding: 0; }
-    .bajada .boton { justify-self: stretch; }
+    .marco { padding-top: 26px; }
+    .cabeza { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
+    .bajada .lema { font-size: clamp(1.1rem, 5.9vw, 1.7rem); }
+    h1 { font-size: clamp(2.7rem, 14.2vw, 5.6rem); white-space: normal; }
+    .llamada { display: flex; }
+    .llamada span { flex: 1; padding: 12px 8px 13px 18px; font-size: 15px; }
+    .llamada b { font-size: clamp(1.2rem, 5.6vw, 1.5rem); }
+    .llamada i { width: 60px; }
     .portada { --w: calc(var(--util) * 0.46); }
     .pista { --tramo: calc((100cqw - var(--ew) + 24px) / 3); }
     .via i { translate: calc((var(--i) + 0.5) * 25cqw); }
