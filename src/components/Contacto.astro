@@ -8,7 +8,7 @@ import { contacto } from '../data/sitio';
       <p>Se lo mostramos en 30 minutos.</p>
     </div>
     <form id="solicitud" data-whatsapp={contacto.whatsapp}>
-      <label>Su nombre<input name="nombre" type="text" required autocomplete="name" /></label>
+      <label>Su nombre<input name="nombre" type="text" required autocomplete="name" placeholder="Ejemplo: Mariana Solís" /></label>
       <label>Su notaría<input name="notaria" type="text" required placeholder="Ejemplo: 45 de Oaxaca" /></label>
       <button class="boton claro" type="submit">Enviar por WhatsApp</button>
       <p class="aviso" role="status"></p>
@@ -24,7 +24,7 @@ import { contacto } from '../data/sitio';
   h2 + p { margin-top: 22px; font-size: clamp(1.12rem, 1.45vw, 1.35rem); color: var(--rosa); }
   form { display: grid; gap: 24px; align-content: start; }
   label { font-weight: 500; }
-  input { display: block; width: 100%; height: 58px; margin-top: 8px; padding: 0 16px; border: 0; border-radius: 3px; background: #fff; color: var(--tinta); font-size: 1.12rem; }
+  input { display: block; width: 100%; height: 58px; margin-top: 8px; padding: 0 16px; border: 0; border-radius: 3px; background: #fff; color: var(--tinta); font-size: 1.12rem; font-weight: 400; }
   input::placeholder { color: #8a6660; }
   .boton { width: 100%; min-height: 58px; font-size: 1.12rem; }
   .aviso:empty { display: none; }

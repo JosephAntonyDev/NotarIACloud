@@ -10,6 +10,7 @@ const libros = Array.from({ length: 15 }, (_, i) => {
   x += ancho + 2;
   return libro;
 });
+const cable = 'M952 330h28q14 0 14-14V166q0-16 16-16h60q16 0 16 16v200q0 14 14 14h46';
 ---
 <section class="donde" id="donde">
   <div class="marco">
@@ -32,7 +33,7 @@ const libros = Array.from({ length: 15 }, (_, i) => {
       {[0, 1, 2, 3].map((i) => (
         <g transform={`translate(14 ${16 + i * 46})`}>
           <rect width="94" height="38" rx="3" fill="#46251f" />
-          <circle cx="78" cy="19" r="5" fill="#ffd541" />
+          <circle class="luz" style={`--i:${i}`} cx="78" cy="19" r="5" fill="#ffd541" />
         </g>
       ))}
       <text x="61" y="243" text-anchor="middle" font-size="30" fill="#fff">N</text>
@@ -44,11 +45,12 @@ const libros = Array.from({ length: 15 }, (_, i) => {
     <path d="M1172 354l14-162a10 10 0 0 1 10-9h178a10 10 0 0 1 10 9l2 162z" fill="#2b1512" />
     <path d="M1186 342l13-146h174v146z" fill="#fff" />
     <path d="M1199 196h38l-13 146h-38z" fill="#881518" />
-    <g fill="#ecc9c0"><rect x="1250" y="214" width="80" height="9" rx="2" /><rect x="1248" y="236" width="108" height="9" rx="2" /><rect x="1246" y="258" width="94" height="9" rx="2" /></g>
-    <rect x="1300" y="302" width="60" height="22" rx="3" fill="#740a03" />
+    <g class="renglones" fill="#ecc9c0"><rect x="1250" y="214" width="80" height="9" rx="2" /><rect x="1248" y="236" width="108" height="9" rx="2" /><rect x="1246" y="258" width="94" height="9" rx="2" /></g>
+    <rect class="llega" x="1300" y="302" width="60" height="22" rx="3" fill="#740a03" />
     <path d="M1146 354h270l12 26h-296z" fill="#54302a" />
 
-    <path class="linea" d="M952 330h28q14 0 14-14V166q0-16 16-16h60q16 0 16 16v200q0 14 14 14h46" />
+    <path class="linea" pathLength="100" d={cable} />
+    <path class="dato" pathLength="100" d={cable} />
     <text class="rotulo" x="830" y="62">Su notaría</text>
     <text class="rotulo" x="1090" y="62">Desde fuera</text>
   </svg>
@@ -63,5 +65,34 @@ const libros = Array.from({ length: 15 }, (_, i) => {
   text { font-family: var(--titulo); font-weight: 600; }
   .rotulo { font: 500 24px var(--texto); fill: var(--guinda); }
   .linea { fill: none; stroke: var(--dorado); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+  .dato { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 0 200; opacity: 0; }
+
+  /* Al llegar aquí: el cable sale del servidor, cruza el muro y la pantalla se llena. */
+  .espera .linea { stroke-dasharray: 100; stroke-dashoffset: 100; }
+  .espera .renglones rect, .espera .llega { opacity: 0; }
+  .viva .linea { stroke-dasharray: 100; animation: tender 1.5s cubic-bezier(0.5, 0, 0.2, 1) both; }
+  .viva .dato { animation: correr 1.5s 1.7s cubic-bezier(0.5, 0, 0.3, 1) 4; }
+  .viva .luz { animation: latir 0.9s calc(var(--i) * 0.17s) steps(2, jump-none) 9; }
+  .viva .renglones rect { transform-box: fill-box; transform-origin: 0 50%; animation: escribir 0.5s 1.45s cubic-bezier(0.3, 0, 0.1, 1) backwards; }
+  .viva .renglones rect:nth-child(2) { animation-delay: 1.62s; } .viva .renglones rect:nth-child(3) { animation-delay: 1.79s; }
+  .viva .llega { transform-box: fill-box; transform-origin: center; animation: brotar 0.4s 2.1s cubic-bezier(0.3, 1.8, 0.5, 1) backwards; }
+  @keyframes tender { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+  @keyframes correr { 0% { stroke-dasharray: 5 200; stroke-dashoffset: 5; opacity: 1; } 85% { opacity: 1; } 100% { stroke-dasharray: 5 200; stroke-dashoffset: -98; opacity: 0; } }
+  @keyframes latir { 50% { opacity: 0.2; } }
+  @keyframes escribir { from { transform: scaleX(0); } }
+  @keyframes brotar { from { transform: scale(0); } }
   @media (max-width: 860px) { .marco { grid-template-columns: minmax(0, 1fr); } }
 </style>
+
+<script>
+  const dibujo = document.querySelector<SVGElement>('.donde svg')!;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    dibujo.classList.add('espera');
+    const vigia = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      vigia.disconnect();
+      dibujo.classList.replace('espera', 'viva');
+    }, { threshold: 0.45 });
+    vigia.observe(dibujo);
+  }
+</script>

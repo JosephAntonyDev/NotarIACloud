@@ -1,6 +1,9 @@
 export const contacto = {
   correo: 'josephantonydev@gmail.com',
   whatsapp: '529641173446',
+  telefono: '964 117 3446',
+  horario: 'Lunes a viernes, de 17:00 a 23:00',
+  oficinas: 'Tuxtla Gutiérrez y Ciudad de México',
 };
 
 export const secciones = [

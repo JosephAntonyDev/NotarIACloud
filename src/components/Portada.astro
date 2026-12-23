@@ -1,8 +1,8 @@
 ---
 // Qué es y para qué sirve, en una imagen: la carpeta de la Notaría 178 avanza
 // por los cuatro estados de la app y su nota dice en qué va y quién la tiene.
+import Carpeta from './Carpeta.astro';
 import { sello } from '../lib/sello';
-import Notaria178 from '../assets/marca/notaria178-completo.svg';
 
 const pasos = [
   { estado: 'Pendiente', nota: 'Acaba de entrar', quien: 'La tiene Mariana' },
@@ -19,22 +19,44 @@ const pasos = [
       <a class="boton claro" href="#contacto">Agendar demostración</a>
     </div>
 
-    <div class="ruta" data-paso="1" role="group" aria-label="Ejemplo: siga una escritura por sus cuatro pasos">
+    <div class="ruta" data-paso="1" data-nota="1" role="group" aria-label="Ejemplo: siga una escritura por sus cuatro pasos">
       <div class="pista">
-        <div class="carpeta">
-          <i class="hoja"></i><i class="hoja"></i>
-          <div class="tapa">
-            <Notaria178 class="logo" aria-hidden="true" />
-            <p><b>Compraventa</b>Elena Ruiz</p>
-            <svg class="sello" viewBox="0 0 240 240" aria-hidden="true" set:html={sello('ap', 'Aprobado · Aprobado · Aprobado · ', '2026-0451')} />
+        <div class="via" aria-hidden="true"><i></i></div>
+
+        <!-- Los expedientes que siguen esperando se quedan en Pendiente. -->
+        <div class="escena pila" aria-hidden="true">
+          <div class="mesa">
+            <i class="sombra tres"></i><i class="sombra dos"></i>
+            <div class="cae tres"><Carpeta /></div>
+            <div class="cae dos"><Carpeta /></div>
+          </div>
+        </div>
+
+        <div class="viajera">
+          <div class="escena" aria-hidden="true">
+            <div class="mesa">
+              <i class="sombra uno"></i>
+              <div class="vuelo">
+                <div class="cae uno">
+                  <Carpeta asunto="Compraventa" cliente="Elena Ruiz">
+                    <div class="dentro" slot="hoja"><i></i><i></i><i></i><i></i><span>Boleta predial</span></div>
+                    <Fragment slot="frente">
+                      <svg class="sello" viewBox="0 0 240 240" style="--sello-centro:transparent" set:html={sello('ap', 'Aprobado · Aprobado · Aprobado · ', '2026-0451')} />
+                      <i class="brillo"></i>
+                    </Fragment>
+                  </Carpeta>
+                  <div class="boleta"><b>Boleta predial</b><i></i><i></i><i></i><i></i></div>
+                </div>
+              </div>
+            </div>
           </div>
           <div class="nota">
             {pasos.map((p) => <p><b>{p.nota}</b>{p.quien}</p>)}
           </div>
         </div>
-        <div class="via"><i></i></div>
+
         <ol>
-          {pasos.map((p, i) => <li><button type="button" data-ir={i + 1} aria-pressed={i === 0 ? 'true' : 'false'}>{p.estado}</button></li>)}
+          {pasos.map((p, i) => <li style={`--n:${i}`}><button type="button" data-ir={i + 1} aria-pressed={i === 0 ? 'true' : 'false'}>{p.estado}</button></li>)}
         </ol>
       </div>
     </div>
@@ -42,97 +64,214 @@ const pasos = [
 </section>
 
 <style>
-  .portada { overflow-x: clip; }
+  .portada {
+    overflow: clip;
+    --util: calc(min(100vw, 1560px) - 2 * var(--margen));
+    --titular: calc(var(--util) * 0.0915);
+    /* Ancho de la portada de la carpeta: lo que quepa de alto con la tapa abierta. */
+    --w: max(150px, min(var(--util) * 0.25, (81svh - 205px - var(--titular)) / 1.5));
+  }
   .marco { min-height: calc(100svh - var(--barra)); display: flex; flex-direction: column; padding-top: clamp(28px, 5svh, 60px); }
   /* En escritorio ocupa un solo renglón, tan ancho como la ruta. */
-  h1 { font-size: calc((min(100vw, 1560px) - 2 * var(--margen)) * 0.0915); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
+  h1 { font-size: var(--titular); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
   .bajada { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; margin-top: clamp(18px, 3.2svh, 34px); }
   .bajada .boton { justify-self: start; }
   .bajada p { max-width: 31em; padding-right: 32px; font-size: clamp(1.12rem, 1.45vw, 1.35rem); line-height: 1.45; color: var(--rosa); }
 
   /* ---------- La ruta ---------- */
-  .ruta { container-type: inline-size; margin-top: auto; padding-top: 32px; }
+  .ruta { container-type: inline-size; margin-top: auto; padding-top: calc(var(--w) * 0.55); --viaje: 1.15s; --curva: cubic-bezier(0.62, 0, 0.18, 1); }
   .pista {
-    --alto: max(170px, min(44svh, 30cqw));
-    --ancho: calc(var(--alto) * 0.74);
-    --lugar: calc(var(--i) * 25cqw);
-    --punto: calc(var(--lugar) + var(--ancho) / 2);
-    position: relative;
+    --ew: calc(var(--w) * 1.7);           /* ancho y alto que ocupa en pantalla */
+    --eh: calc(var(--w) * 1.09);
+    --tramo: calc((100cqw - var(--ew)) / 3);
+    --pie: calc(var(--ew) * 0.427);       /* la esquina de abajo señala el punto */
+    position: relative; padding-top: calc(var(--eh) + 18px);
   }
-  [data-paso='1'] .pista { --i: 0; } [data-paso='2'] .pista { --i: 1; }
-  [data-paso='3'] .pista { --i: 2; } [data-paso='4'] .pista { --i: 3; }
+  [data-paso='1'] { --i: 0; } [data-paso='2'] { --i: 1; } [data-paso='3'] { --i: 2; } [data-paso='4'] { --i: 3; }
 
-  .carpeta { position: relative; width: var(--ancho); height: var(--alto); margin-bottom: -1px; translate: var(--lugar); transform-origin: 50% 100%; transition: translate 0.9s cubic-bezier(0.6, 0, 0.2, 1); color: var(--tinta); font-size: calc(var(--alto) / 21); }
-  .hoja, .tapa { position: absolute; inset: 0; border-radius: 2px 5px 5px 2px; }
-  .hoja { background: #d9aea4; translate: 11px 0; height: calc(100% - 8px); top: 8px; }
-  .hoja + .hoja { background: var(--rosa); translate: 6px 0; height: calc(100% - 4px); top: 4px; }
-  .tapa { background: linear-gradient(90deg, #eedbd5 0 5%, #fff 5%); padding: 9% 10% 0 14%; }
-  .logo { width: 72%; height: auto; margin-inline: auto; }
-  .tapa p { margin-top: 11%; padding-top: 7%; border-top: 2px solid var(--guinda); line-height: 1.3; color: var(--tinta-2); }
-  .tapa b { display: block; font: 600 1.55em/1.1 var(--titulo); color: var(--guinda); }
+  .pila, .viajera { position: absolute; left: 0; top: 0; width: var(--ew); height: var(--eh); }
+  .viajera { translate: calc(var(--i) * var(--tramo)); transition: translate var(--viaje) var(--curva); }
 
-  .nota { position: absolute; left: 56%; top: 62%; width: 11.4em; min-height: 6.6em; display: grid; padding: 0.9em 0.95em; background: var(--dorado); color: var(--guinda-hondo); rotate: 2.5deg; box-shadow: 5px 6px 0 rgb(64 5 1 / 0.24); line-height: 1.25; }
-  .nota p { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 0.25s; }
-  .nota b { display: block; margin-bottom: 0.35em; font-weight: 600; font-size: 1.22em; line-height: 1.12; }
-  [data-paso='1'] .nota p:nth-child(1), [data-paso='2'] .nota p:nth-child(2),
-  [data-paso='3'] .nota p:nth-child(3), [data-paso='4'] .nota p:nth-child(4) { opacity: 1; visibility: visible; transition-delay: 0.45s; }
+  /* Misma cámara que la imagen del inicio de sesión. */
+  .escena { width: var(--ew); height: var(--eh); perspective: calc(var(--w) * 9); }
+  .mesa { position: absolute; left: 50%; top: 50%; width: var(--w); height: calc(var(--w) * 1.399); margin: calc(var(--w) * -0.7) 0 0 calc(var(--w) * -0.5); transform-style: preserve-3d; transform: rotateX(calc(50.3deg + var(--py, 0) * 1deg)) rotateZ(calc(43.6deg + var(--px, 0) * 1deg)); }
+  .vuelo, .cae { position: absolute; inset: 0; transform-style: preserve-3d; }
+  .cae.tres { transform: rotateZ(-30deg); }
+  .cae.dos { transform: translateZ(calc(var(--w) * 0.03)) rotateZ(-15deg); }
+  .cae.uno { transform: translateZ(calc(var(--w) * 0.06)); }
 
-  .sello { position: absolute; left: 7%; bottom: 4%; width: 47%; color: var(--guinda); font-family: var(--texto); opacity: 0; transform: rotate(-4deg) scale(1.7); }
-  [data-paso='4'] .sello { opacity: 1; transform: rotate(-12deg); transition: opacity 0.1s 0.95s, transform 0.28s 0.95s cubic-bezier(0.5, 0, 0.9, 0.4); }
+  .sombra { position: absolute; inset: 1% -1% -2% 1%; background: rgb(38 1 0 / 0.62); filter: blur(calc(var(--w) * 0.035)); }
+  .sombra.tres { transform: translate(2%, 2%) rotateZ(-30deg); }
+  .sombra.dos { transform: translate(2%, 2%) rotateZ(-15deg); }
+  .sombra.uno { transform: translate(3%, 3%); }
 
-  .via { position: relative; height: 6px; }
-  .via::before, .via i { content: ''; position: absolute; inset: 0 auto 0 -50vw; }
-  .via::before { width: 200vw; background: rgb(255 255 255 / 0.26); }
-  .via i { width: calc(50vw + var(--punto)); background: var(--dorado); transition: width 0.9s cubic-bezier(0.6, 0, 0.2, 1); }
+  /* ---------- Dentro de la carpeta ---------- */
+  .dentro { position: absolute; inset: 9% 9% 7% 12%; display: grid; align-content: start; gap: 4%; }
+  .dentro i { height: calc(var(--w) * 0.022); background: #dcd3d0; }
+  .dentro i:nth-child(1) { width: 52%; background: #a65a53; } .dentro i:nth-child(4) { width: 70%; }
+  .dentro span { display: grid; place-items: center; height: calc(var(--w) * 0.72); margin-top: 3%; border: calc(var(--w) * 0.009) dashed var(--guinda); color: var(--guinda); font: 600 calc(var(--w) * 0.088) / 1 var(--titulo); }
+  .boleta { position: absolute; left: 12%; right: 9%; bottom: 7%; height: 58%; padding: 7%; background: linear-gradient(var(--dorado) 0 21%, #fffdf6 21%); color: var(--guinda-hondo); transform: translate3d(125%, -85%, calc(var(--w) * 0.45)) rotateZ(34deg) rotateX(-20deg); opacity: 0; transition: transform 0.8s cubic-bezier(0.3, 0.1, 0.15, 1), opacity 0.2s; }
+  .boleta b { display: block; margin-bottom: 14%; font: 600 calc(var(--w) * 0.085) / 1 var(--titulo); }
+  .boleta i { display: block; height: calc(var(--w) * 0.02); margin-top: 6%; background: #d8cdb0; }
+  .boleta i:last-child { width: 60%; }
+  [data-boleta='entra'] .boleta, [data-boleta='dentro'] .boleta { opacity: 1; transform: translateZ(calc(var(--w) * 0.022)); }
+  [data-boleta='dentro'] .boleta { transition: none; }
+  [data-abierta] .viajera { --abre: 57; }
 
-  ol { display: grid; grid-template-columns: repeat(4, 1fr); }
-  button { position: relative; width: var(--ancho); padding: 26px 0 clamp(20px, 3.4svh, 34px); border: 0; background: none; color: var(--rosa); font-size: 1.12rem; line-height: 1.1; cursor: pointer; }
-  button::before { content: ''; position: absolute; left: 50%; top: -15px; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; border: 5px solid #ab6c67; background: var(--guinda); transition: border-color 0.2s 0.3s, background 0.2s 0.3s; }
+  .sello { position: absolute; left: 24%; top: 43%; width: 52%; color: #8a0d05; font-family: var(--texto); opacity: 0; transform: rotate(8deg) scale(2.1); mix-blend-mode: multiply; }
+  [data-sello] .sello { opacity: 0.94; transform: rotate(-14deg); transition: opacity 0.08s, transform 0.2s cubic-bezier(0.6, 0, 1, 0.5); }
+  .brillo { position: absolute; inset: -20% -60%; background: linear-gradient(105deg, transparent 42%, rgb(255 213 65 / 0.5) 49%, rgb(255 255 255 / 0.95) 51%, transparent 57%); translate: -80% 0; }
+
+  /* ---------- La nota ---------- */
+  .nota { position: absolute; z-index: 2; left: min(66%, 100% + var(--margen) - 184px); bottom: 0; width: max(174px, var(--w) * 0.62); display: grid; padding: 15px 17px 19px; font-size: clamp(15px, calc(var(--w) * 0.052), 19px); line-height: 1.25; color: var(--guinda-hondo); background: linear-gradient(168deg, #ffe27a, var(--dorado) 55%, #f3c42c); clip-path: polygon(0 0, 100% 0, 100% 88%, 93% 100%, 0 100%); transform-origin: 40% 0; rotate: 3deg; transition: transform 0.34s cubic-bezier(0.25, 1.7, 0.5, 1), opacity 0.14s; }
+  .nota::after { content: ''; position: absolute; right: 0; bottom: 0; width: 7%; height: 12%; background: linear-gradient(135deg, #c99a12, #ffe58a 60%); clip-path: polygon(0 0, 100% 0, 0 100%); }
+  .nota p { grid-area: 1 / 1; visibility: hidden; transition: visibility 0s 0.2s; }   /* el texto se va con la nota, no antes */
+  .nota b { display: block; margin-bottom: 5px; font-weight: 600; font-size: 1.24em; line-height: 1.12; text-wrap: balance; }
+  [data-nota='1'] .nota p:nth-child(1), [data-nota='2'] .nota p:nth-child(2),
+  [data-nota='3'] .nota p:nth-child(3), [data-nota='4'] .nota p:nth-child(4) { visibility: visible; transition: none; }
+  [data-nota='0'] .nota { opacity: 0; transform: translateY(-26px) rotate(13deg) scale(1.08); transition: transform 0.2s ease-in, opacity 0.18s; }
+
+  /* ---------- La línea y sus paradas ---------- */
+  .via { position: relative; z-index: 1; height: 6px; }
+  .via::before, .via i { content: ''; position: absolute; inset: 0 auto 0 -50vw; width: 200vw; }
+  .via::before { background: rgb(255 255 255 / 0.24); }
+  .via i { left: -200vw; translate: calc(var(--pie) + var(--i) * var(--tramo)); background: var(--dorado); transition: translate var(--viaje) var(--curva); }
+
+  ol { position: relative; z-index: 1; height: clamp(70px, 10.5svh, 92px); }
+  li { position: absolute; left: calc(var(--pie) + var(--n) * var(--tramo)); translate: -50%; }
+  button { position: relative; min-width: 112px; padding: 27px 6px 12px; border: 0; background: none; color: var(--rosa); font-size: 1.12rem; line-height: 1.1; white-space: nowrap; cursor: pointer; }
+  button::before, button::after { content: ''; position: absolute; left: 50%; top: -15px; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; }
+  button::before { border: 5px solid #ab6c67; background: var(--guinda); transition: border-color 0.25s, background 0.25s, scale 0.35s cubic-bezier(0.3, 1.8, 0.5, 1); }
   button:hover { color: #fff; }
-  button:hover::before { border-color: #fff; transition-delay: 0s; }
+  button:hover::before { border-color: #fff; }
   [data-paso='2'] li:nth-child(-n + 1) button::before, [data-paso='3'] li:nth-child(-n + 2) button::before, [data-paso='4'] li:nth-child(-n + 3) button::before { border-color: var(--dorado); background: var(--dorado); }
   button[aria-pressed='true'] { color: #fff; font-weight: 600; }
-  button[aria-pressed='true']::before { border-color: var(--dorado); background: #fff; }
+  button[aria-pressed='true']::before { border-color: var(--dorado); background: #fff; scale: 1.2; }
+  /* La onda que sale del punto cuando llega la carpeta. */
+  [data-llega] button[aria-pressed='true']::after { border: 3px solid var(--dorado); animation: onda 0.9s ease-out both; }
+  @keyframes onda { to { transform: scale(4.2); opacity: 0; border-width: 1px; } }
+
+  /* ---------- Al abrir la página ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    .cae { animation: caer 0.95s cubic-bezier(0.3, 0.05, 0.2, 1) backwards; }
+    .cae.tres { --alto: 0.5; --giro: -62deg; } .cae.dos { --alto: 0.95; --giro: 14deg; } .cae.uno { --alto: 1.5; --giro: 32deg; }
+    .sombra { animation: asentar 0.95s ease-in backwards; }
+    .escena { animation: asoma 0.4s backwards; }
+    .via i { animation: trazar 1s var(--curva) backwards; }
+    .nota { animation: pegar 0.4s 0.95s cubic-bezier(0.25, 1.7, 0.5, 1) backwards; }
+  }
+  @keyframes caer { from { transform: translateZ(calc(var(--w) * var(--alto))) rotateZ(var(--giro)); } }
+  @keyframes asentar { from { opacity: 0; } }
+  @keyframes asoma { from { opacity: 0; } }
+  @keyframes trazar { from { translate: -5vw; } }
+  @keyframes pegar { from { opacity: 0; transform: translateY(-26px) rotate(13deg) scale(1.08); } }
 
   /* De pie, los pasos quedan más juntos que la carpeta: se reparte el espacio que sobra. */
   @media (max-width: 1000px) and (max-aspect-ratio: 1) {
-    .pista { --alto: clamp(190px, 29svh, 40cqw); --lugar: calc(var(--i) * (100cqw - var(--ancho) * 1.36) / 3); --punto: calc((var(--i) + 0.5) * 25cqw); }
-    button { width: 100%; }
     .marco { min-height: min(100svh - var(--barra), max(118vw, 720px)); }
+    .portada { --w: calc(var(--util) * 0.34); }
   }
   @media (max-width: 640px) {
-    .pista { --alto: clamp(190px, 29svh, 280px); }
-    .nota { left: 48%; font-size: 13px; top: 56%; }
-    button { font-size: 15px; }
     h1 { font-size: clamp(2.9rem, 14.2vw, 5.6rem); line-height: 0.94; white-space: normal; }
     .bajada { grid-template-columns: minmax(0, 1fr); gap: 24px; }
     .bajada p { padding: 0; }
     .bajada .boton { justify-self: stretch; }
+    .portada { --w: calc(var(--util) * 0.46); }
+    .pista { --tramo: calc((100cqw - var(--ew) + 24px) / 3); }
+    .via i { translate: calc((var(--i) + 0.5) * 25cqw); }
+    .pila, .viajera { margin-left: -12px; }
+    li { left: calc((var(--n) + 0.5) * 25cqw); }
+    button { min-width: 0; width: 25cqw; padding-inline: 0; font-size: 15px; }
+    /* En el teléfono la nota se queda bajo los pasos, a todo lo ancho. */
+    .ruta { padding-bottom: 92px; }
+    ol { height: 62px; }
+    .nota { align-items: center; left: 12px; top: calc(var(--eh) + 90px); bottom: auto; width: 100cqw; padding: 14px 18px 17px; font-size: 16px; rotate: -0.6deg; translate: calc(var(--i) * var(--tramo) * -1); clip-path: polygon(0 0, 100% 0, 100% 76%, 95% 100%, 0 100%); }
+    .nota::after { width: 5%; height: 24%; }
+    .nota p { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .nota b { margin: 0; font-size: 1.12em; }
   }
 </style>
 
 <script>
   const ruta = document.querySelector<HTMLElement>('.ruta')!;
-  const carpeta = ruta.querySelector<HTMLElement>('.carpeta')!;
+  const vuelo = ruta.querySelector<HTMLElement>('.vuelo')!;
+  const sombra = ruta.querySelector<HTMLElement>('.sombra.uno')!;
+  const brillo = ruta.querySelector<HTMLElement>('.brillo')!;
   const botones = [...ruta.querySelectorAll<HTMLButtonElement>('[data-ir]')];
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const poner = (n: string, v: string | false) => { if (v === false) delete ruta.dataset[n]; else ruta.dataset[n] = v; };
+
+  // Cada recorrido lleva su turno: si alguien pulsa otro paso, el anterior se detiene.
   let turno = 0;
+  const esperar = (ms: number) => new Promise((r) => setTimeout(r, quieto ? 0 : ms));
 
-  const ir = (n: number) => {
-    const antes = Number(ruta.dataset.paso);
-    if (n === antes) return;
-    ruta.dataset.paso = String(n);
-    botones.forEach((b, i) => b.setAttribute('aria-pressed', String(i + 1 === n)));
-    // La carpeta se inclina al arrancar y se endereza al llegar.
-    if (!quieto) carpeta.animate([{ rotate: '0deg' }, { rotate: `${n > antes ? -5 : 5}deg`, offset: 0.35 }, { rotate: `${n > antes ? 2 : -2}deg`, offset: 0.82 }, { rotate: '0deg' }], { duration: 1050, easing: 'ease-in-out' });
-  };
+  async function ir(hasta: number, mio = ++turno) {
+    const desde = Number(ruta.dataset.paso);
+    // Ya está ahí con su nota. Si lo interrumpieron a medio camino, sí termina de llegar.
+    if (hasta === desde && ruta.dataset.nota === String(hasta)) return;
+    const sigue = () => mio === turno;
+    const adelante = hasta > desde;
+    const viaja = hasta !== desde;
+    poner('nota', '0'); poner('llega', false); poner('sello', false);
+    await esperar(200); if (!sigue()) return;
 
-  botones.forEach((b) => b.addEventListener('click', () => { clearTimeout(turno); ir(Number(b.dataset.ir)); }));
+    // Al salir de «En proceso» hacia adelante, llega la boleta que faltaba.
+    if (viaja && ruta.dataset.abierta !== undefined) {
+      if (adelante) { poner('boleta', 'entra'); await esperar(720); if (!sigue()) return; }
+      poner('abierta', false); await esperar(420); if (!sigue()) return;
+    }
+
+    ruta.dataset.paso = String(hasta);
+    botones.forEach((b, i) => b.setAttribute('aria-pressed', String(i + 1 === hasta)));
+    if (viaja && !quieto) {
+      const s = adelante ? 1 : -1; const w = vuelo.offsetWidth; const t = { duration: 1150, easing: 'cubic-bezier(0.45, 0, 0.2, 1)' };
+      vuelo.animate([
+        { transform: 'none' },
+        { transform: `translateZ(${w * 0.3}px) rotateZ(${-9 * s}deg) rotateY(${7 * s}deg) rotateX(${7 * s}deg)`, offset: 0.4 },
+        { transform: `translateZ(${w * 0.1}px) rotateZ(${5 * s}deg) rotateY(${-3 * s}deg)`, offset: 0.78 },
+        { transform: 'none' },
+      ], t);
+      sombra.animate([{ opacity: 1, scale: 1 }, { opacity: 0.5, scale: 1.12, offset: 0.4 }, { opacity: 1, scale: 1 }], t);
+    }
+    await esperar(viaja ? 1080 : 300); if (!sigue()) return;
+    poner('llega', '');
+
+    if (hasta === 2) { poner('boleta', false); poner('abierta', ''); await esperar(380); }
+    else poner('boleta', hasta > 2 ? 'dentro' : false);
+    if (hasta === 3 && !quieto) { brillo.animate([{ translate: '-80% 0' }, { translate: '80% 0' }], { duration: 1100, easing: 'ease-in-out' }); await esperar(350); }
+    if (hasta === 4) {
+      await esperar(120); if (!sigue()) return;
+      poner('sello', '');
+      if (!quieto) vuelo.animate([{ transform: 'none' }, { transform: 'translateZ(-7px) scale(0.982)', offset: 0.3 }, { transform: 'none' }], { duration: 380, delay: 170, easing: 'ease-out' });
+      await esperar(420);
+    }
+    if (sigue()) poner('nota', String(hasta));
+  }
+
+  botones.forEach((b) => b.addEventListener('click', () => ir(Number(b.dataset.ir))));
 
   // Al abrir recorre la ruta una sola vez. Un clic la detiene.
-  if (quieto) ir(2);
-  else {
-    const seguir = (n: number) => { turno = window.setTimeout(() => { ir(n); if (n < 4) seguir(n + 1); }, n === 2 ? 1300 : 2300); };
-    seguir(2);
+  (async () => {
+    const mio = ++turno;
+    if (quieto) return ir(2, mio);
+    for (const [n, pausa] of [[2, 2300], [3, 1900], [4, 1700]]) {
+      await esperar(pausa); if (mio !== turno) return;
+      await ir(n, mio); if (mio !== turno) return;
+    }
+  })();
+
+  // La mesa se inclina apenas con el puntero, para que se note el volumen.
+  if (!quieto && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const portada = document.querySelector<HTMLElement>('.portada')!;
+    let x = 0, y = 0, vx = 0, vy = 0, vivo = false;
+    const paso = () => {
+      vx += (x - vx) * 0.09; vy += (y - vy) * 0.09;
+      ruta.style.setProperty('--px', (vx * -9).toFixed(2)); ruta.style.setProperty('--py', (vy * -6).toFixed(2));
+      vivo = Math.abs(x - vx) + Math.abs(y - vy) > 0.002;
+      if (vivo) requestAnimationFrame(paso);
+    };
+    const mover = (nx: number, ny: number) => { x = nx; y = ny; if (!vivo) { vivo = true; requestAnimationFrame(paso); } };
+    portada.addEventListener('pointermove', (e) => mover(e.clientX / innerWidth - 0.5, e.clientY / innerHeight - 0.5));
+    portada.addEventListener('pointerleave', () => mover(0, 0));
   }
 </script>
