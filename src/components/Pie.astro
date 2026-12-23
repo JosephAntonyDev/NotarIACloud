@@ -1,0 +1,15 @@
+---
+import Marca from './Marca.astro';
+---
+<footer class="en-guinda">
+  <div class="marco">
+    <Marca />
+    <p>© {new Date().getFullYear()} NotarIA Cloud. Los expedientes mostrados son ejemplos.</p>
+  </div>
+</footer>
+
+<style>
+  footer { background: var(--guinda-hondo); padding-block: 32px; }
+  .marco { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 40px; }
+  p { font-size: 15px; color: var(--rosa-2); }
+</style>

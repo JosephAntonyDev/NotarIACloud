@@ -1,0 +1,67 @@
+---
+// Dónde vive el sistema: el servidor en el estante del protocolo y la misma
+// línea dorada de la portada, que sale del muro y llega a quien está fuera.
+const tonos = ['#d99b8e', '#cf8b7d', '#e0aa9e', '#c97f71'];
+let x = -20;
+const libros = Array.from({ length: 15 }, (_, i) => {
+  const ancho = [50, 58, 44, 62, 52][(i * 3) % 5];
+  const alto = [262, 244, 274, 252][(i * 3) % 4];
+  const libro = { x, ancho, alto, tono: tonos[(i * 3) % 4] };
+  x += ancho + 2;
+  return libro;
+});
+---
+<section class="donde" id="donde">
+  <div class="marco">
+    <h2>Se instala en su oficina.</h2>
+    <p>Los expedientes se guardan en un servidor dentro de su notaría, no en internet. Desde fuera, su equipo entra por una conexión privada. En siete días queda funcionando.</p>
+  </div>
+
+  <svg viewBox="0 0 1440 430" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Dentro de la notaría, un servidor junto a los libros del protocolo. Una línea dorada cruza el muro y llega a una computadora que está fuera.">
+    <rect width="1010" height="430" fill="#ecc9c0" />
+    {libros.map((l) => (
+      <g transform={`translate(${l.x} ${380 - l.alto})`}>
+        <rect width={l.ancho} height={l.alto} rx="3" fill={l.tono} />
+        <rect x={l.ancho - 10} width="10" height={l.alto} rx="3" fill="#740a03" opacity=".13" />
+      </g>
+    ))}
+    <rect y="380" width="1010" height="18" fill="#740a03" />
+
+    <g transform="translate(830 108)">
+      <rect width="122" height="272" rx="6" fill="#2b1512" />
+      {[0, 1, 2, 3].map((i) => (
+        <g transform={`translate(14 ${16 + i * 46})`}>
+          <rect width="94" height="38" rx="3" fill="#46251f" />
+          <circle cx="78" cy="19" r="5" fill="#ffd541" />
+        </g>
+      ))}
+      <text x="61" y="243" text-anchor="middle" font-size="30" fill="#fff">N</text>
+    </g>
+
+    <rect x="1010" width="44" height="430" fill="#740a03" />
+    <rect x="1054" y="380" width="400" height="50" fill="#e6bdb4" />
+
+    <path d="M1172 354l14-162a10 10 0 0 1 10-9h178a10 10 0 0 1 10 9l2 162z" fill="#2b1512" />
+    <path d="M1186 342l13-146h174v146z" fill="#fff" />
+    <path d="M1199 196h38l-13 146h-38z" fill="#881518" />
+    <g fill="#ecc9c0"><rect x="1250" y="214" width="80" height="9" rx="2" /><rect x="1248" y="236" width="108" height="9" rx="2" /><rect x="1246" y="258" width="94" height="9" rx="2" /></g>
+    <rect x="1300" y="302" width="60" height="22" rx="3" fill="#740a03" />
+    <path d="M1146 354h270l12 26h-296z" fill="#54302a" />
+
+    <path class="linea" d="M952 330h28q14 0 14-14V166q0-16 16-16h60q16 0 16 16v200q0 14 14 14h46" />
+    <text class="rotulo" x="830" y="62">Su notaría</text>
+    <text class="rotulo" x="1090" y="62">Desde fuera</text>
+  </svg>
+</section>
+
+<style>
+  .donde { background: var(--rosa); padding-top: clamp(72px, 7.5vw, 116px); }
+  .marco { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px clamp(32px, 6vw, 110px); align-items: end; }
+  h2 { color: var(--guinda); }
+  p { max-width: 32em; font-size: clamp(1.1rem, 1.35vw, 1.25rem); }
+  svg { width: 100%; height: max(270px, 29.86vw); margin-top: clamp(40px, 4.5vw, 68px); }
+  text { font-family: var(--titulo); font-weight: 600; }
+  .rotulo { font: 500 24px var(--texto); fill: var(--guinda); }
+  .linea { fill: none; stroke: var(--dorado); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 860px) { .marco { grid-template-columns: minmax(0, 1fr); } }
+</style>

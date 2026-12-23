@@ -1,0 +1,94 @@
+/* ============================================================
+   NotarIA Cloud
+   Marca tomada de la Notaría 178 y de su app:
+   guinda #740A03, guinda del menú #881518, dorado #FFD541 y
+   bronce #C07D30. Rubik y EB Garamond son las del logotipo.
+   ============================================================ */
+:root {
+  --guinda: #740a03;
+  --guinda-hondo: #5c0802;
+  --guinda-menu: #881518;
+  --papel: #ffffff;
+  --rosa: #f5e1dc;
+  --rosa-2: #e6bdb4;
+  --tinta: #1f0906;
+  --tinta-2: #5f3f3a;
+  --dorado: #ffd541;
+  --bronce: #c07d30;
+
+  --titulo: 'EB Garamond Variable', Garamond, Georgia, serif;
+  --texto: 'Rubik Variable', 'Segoe UI', Arial, sans-serif;
+
+  --barra: 72px;
+  --margen: clamp(20px, 5vw, 72px);
+  --suave: cubic-bezier(0.2, 0.8, 0.2, 1);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; min-width: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--barra);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--papel);
+  color: var(--tinta);
+  font: 400 17px/1.55 var(--texto);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1, h2, h3 {
+  font-family: var(--titulo);
+  font-weight: 540;
+  line-height: 1;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+h2 { font-size: clamp(2.4rem, 5vw, 4.5rem); }
+p { text-wrap: pretty; }
+a { color: inherit; }
+ul, ol { list-style: none; padding: 0; }
+img, svg, canvas { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+
+:focus-visible { outline: 3px solid var(--bronce); outline-offset: 3px; }
+.en-guinda :focus-visible { outline-color: var(--dorado); }
+::selection { background: var(--dorado); color: var(--guinda); }
+
+.marco { width: 100%; max-width: 1560px; margin-inline: auto; padding-inline: var(--margen); }
+.en-guinda { background: var(--guinda); color: #fff; }
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--guinda);
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.boton:hover { background: var(--guinda-hondo); }
+.boton.claro { background: var(--dorado); color: var(--guinda-hondo); }
+.boton.claro:hover { background: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}

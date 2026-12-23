@@ -1,0 +1,75 @@
+---
+import { planes, conceptos, pesos } from '../data/planes';
+---
+<section class="precios" id="precios">
+  <div class="marco">
+    <h2>Una cuota al mes, según su tamaño.</h2>
+
+    <ul class="lista">
+      {planes.map((p) => (
+        <li>
+          <h3>{p.nombre}</h3>
+          <p class="para">{p.para}</p>
+          <p class="unica">{p.instalacion ? `Instalación: ${pesos(p.instalacion)}` : 'Instalación a medida'}</p>
+          <p class="mes"><b>{pesos(p.mensual)}</b> al mes</p>
+        </li>
+      ))}
+    </ul>
+    <p class="nota">Más IVA. La instalación se paga una sola vez. Si paga el año completo, dos meses son gratis.</p>
+
+    <details>
+      <summary>Comparar los planes</summary>
+      <table>
+        <thead><tr><td></td>{planes.map((p) => <th scope="col">{p.nombre}</th>)}</tr></thead>
+        <tbody>
+          {conceptos.map(([c, ...v]) => (
+            <tr>
+              <th scope="row">{c}</th>
+              {v.map((x) => <td>{x === true ? 'Sí' : x === false ? <span>No</span> : x}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </details>
+  </div>
+</section>
+
+<style>
+  .precios { padding-block: clamp(72px, 7.5vw, 116px); }
+  h2 { color: var(--guinda); }
+  .lista { display: grid; grid-template-columns: auto 1fr auto auto; column-gap: clamp(28px, 5vw, 88px); margin-top: clamp(36px, 4.5vw, 64px); border-top: 4px solid var(--guinda); }
+  li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; row-gap: 6px; padding: clamp(20px, 2.2vw, 32px) 0; border-bottom: 1px solid var(--rosa-2); }
+  h3 { font-size: clamp(2rem, 3.2vw, 3rem); color: var(--guinda); }
+  .unica { color: var(--tinta-2); }
+  .mes { text-align: right; }
+  .mes b { font: 560 clamp(2.2rem, 3.8vw, 3.5rem)/1 var(--titulo); font-variant-numeric: lining-nums tabular-nums; letter-spacing: -0.02em; margin-right: 4px; }
+  .nota { margin-top: 22px; color: var(--tinta-2); font-size: 16px; }
+
+  details { margin-top: 20px; }
+  summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 500; color: var(--guinda); cursor: pointer; list-style: none; text-decoration: underline 1.5px; text-underline-offset: 6px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ''; width: 9px; height: 9px; border: solid; border-width: 0 2px 2px 0; rotate: 45deg; margin-top: -5px; }
+  [open] summary::after { rotate: 225deg; margin-top: 5px; }
+  table { width: 100%; margin-top: 20px; border-collapse: collapse; table-layout: fixed; font-size: 16px; }
+  th, td { padding: 13px 12px 13px 0; text-align: left; vertical-align: top; font-weight: 400; border-bottom: 1px solid var(--rosa-2); }
+  thead th { font: 600 1.4rem/1.1 var(--titulo); color: var(--guinda); }
+  tbody th { color: var(--tinta-2); }
+  tbody td { font-weight: 500; }
+  td span { font-weight: 400; color: var(--tinta-2); }
+
+  @media (max-width: 860px) {
+    .lista { grid-template-columns: 1fr auto; }
+    .mes { grid-area: 1 / 2; }
+    .para, .unica { grid-column: 1 / -1; }
+  }
+  @media (max-width: 560px) {
+    .mes { display: grid; justify-items: end; font-size: 15px; }
+    .mes b { margin: 0 0 2px; }
+    table, tbody, thead { display: block; }
+    tr { display: grid; grid-template-columns: repeat(3, 1fr); padding: 12px 0; border-bottom: 1px solid var(--rosa-2); }
+    th, td { padding: 0 8px 0 0; border: 0; font-size: 15px; }
+    tbody th { grid-column: 1 / -1; margin-bottom: 2px; }
+    thead td { display: none; }
+    thead th { font-size: 1.15rem; }
+  }
+</style>

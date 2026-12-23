@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Barra from '../components/Barra.astro';
+import Portada from '../components/Portada.astro';
+import Hace from '../components/Hace.astro';
+import Donde from '../components/Donde.astro';
+import Precios from '../components/Precios.astro';
+import Contacto from '../components/Contacto.astro';
+import Pie from '../components/Pie.astro';
+---
+<Base
+  titulo="NotarIA Cloud: sepa en qué va cada escritura"
+  descripcion="El sistema donde su notaría lleva sus expedientes: qué falta, quién lo tiene y en qué paso va. Se instala en su propia oficina."
+>
+  <Barra />
+  <main id="contenido">
+    <Portada />
+    <Hace />
+    <Donde />
+    <Precios />
+    <Contacto />
+  </main>
+  <Pie />
+</Base>

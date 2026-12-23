@@ -7,18 +7,12 @@ Esta carpeta está reservada para el backend futuro de la landing pública. Hoy 
 Cuando se habilite, esta API servirá endpoints públicos ligeros que la landing podrá consumir, por ejemplo:
 
 - `POST /api/contact` — recibir solicitudes de demo desde el formulario de `#contacto`
-- `GET  /api/partners` — listar notarías asociadas (hoy vive en `frontend/js/models/PartnersModel.js`)
-- `GET  /api/plans` — listar planes vigentes (hoy vive en `frontend/js/models/PlansModel.js`)
+- `GET  /api/partners` — listar notarías asociadas
+- `GET  /api/plans` — listar planes vigentes (hoy vive en `src/data/planes.ts`)
 
 ## Cómo activarla desde el frontend
 
-En `frontend/js/app.js`, el `FormController` acepta un endpoint opcional:
-
-```js
-new FormController('#contactForm', 'http://localhost:3001/api/contact');
-```
-
-Si se pasa `null` (modo actual), el envío se simula para efectos de demo.
+En `src/components/Contacto.astro`, el formulario redacta el mensaje y lo abre en WhatsApp. Para recibirlo por API, sustituya ese paso por un `fetch` al endpoint.
 
 ## Stack sugerido
 
