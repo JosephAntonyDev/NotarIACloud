@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://notariacloud.alitzelkokoro.workers.dev/">
-    <img src=".github/readme/portada.png" alt="NotarIA Cloud. Sepa en qué va cada escritura: una carpeta de la Notaría 178 avanza de Pendiente a Aprobado y queda sellada." width="100%">
+    <img src=".github/readme/portada.png" alt="NotarIA Cloud. Sepa en qué va cada escritura: una carpeta avanza de Pendiente a Aprobado y queda sellada." width="100%">
   </a>
 </p>
 
@@ -35,11 +35,10 @@ npm run preview   # sirve dist/ en http://localhost:4331
 │   ├── data/              # Lo que cambia seguido: precios, contacto, demo y menú
 │   ├── lib/               # Trazo del logo y dibujo del sello
 │   ├── assets/app/        # Pantallas de la app web, con datos ficticios
-│   ├── assets/marca/      # Logotipo y portada de la carpeta de la Notaría 178
+│   ├── assets/marca/      # Portada de la carpeta y logotipo de la Notaría 178
 │   └── styles/global.css  # Colores, tipografías y botones
 ├── .github/readme/        # Imágenes de este README
-├── wrangler.jsonc         # Publicación en Cloudflare
-└── .github/workflows/     # Copia en GitHub Pages
+└── wrangler.jsonc         # Publicación en Cloudflare
 ```
 
 Cada sección responde una sola pregunta:
@@ -91,5 +90,3 @@ Cada push a `main` publica el sitio en Cloudflare. El proyecto usa:
 | Deploy command | `npx wrangler deploy` |
 
 El `name` de `wrangler.jsonc` debe ser igual al nombre del proyecto en Cloudflare. Con un dominio propio, cambie `site` en `astro.config.mjs`.
-
-`.github/workflows/publicar.yml` mantiene además una copia en GitHub Pages, dentro de `/NotarIACloud/`.
