@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://josephantonydev.github.io/NotarIACloud/">
+  <a href="https://notariacloud.alitzelkokoro.workers.dev/">
     <img src=".github/readme/portada.png" alt="NotarIA Cloud. Sepa en qué va cada escritura: una carpeta de la Notaría 178 avanza de Pendiente a Aprobado y queda sellada." width="100%">
   </a>
 </p>
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://josephantonydev.github.io/NotarIACloud/"><b>Ver el sitio</b></a>
+  <a href="https://notariacloud.alitzelkokoro.workers.dev/"><b>Ver el sitio</b></a> · <a href="https://notaria-mockup.alitzelkokoro.workers.dev"><b>Probar la demo</b></a>
 </p>
 
 ## Desarrollo
@@ -22,7 +22,7 @@ npm install
 npm run dev       # http://localhost:4330
 npm run check     # revisión de tipos
 npm run build     # genera dist/
-npm run preview   # sirve dist/ en http://localhost:4331/NotarIACloud/
+npm run preview   # sirve dist/ en http://localhost:4331
 ```
 
 ## Estructura
@@ -32,13 +32,14 @@ npm run preview   # sirve dist/ en http://localhost:4331/NotarIACloud/
 ├── src/
 │   ├── pages/index.astro  # Orden de las secciones
 │   ├── components/        # Una sección por archivo, con sus estilos y su script
-│   ├── data/              # Lo que cambia seguido: precios, contacto y menú
+│   ├── data/              # Lo que cambia seguido: precios, contacto, demo y menú
 │   ├── lib/               # Trazo del logo y dibujo del sello
 │   ├── assets/app/        # Pantallas de la app web, con datos ficticios
 │   ├── assets/marca/      # Logotipo y portada de la carpeta de la Notaría 178
 │   └── styles/global.css  # Colores, tipografías y botones
 ├── .github/readme/        # Imágenes de este README
-└── .github/workflows/     # Publicación en GitHub Pages
+├── wrangler.jsonc         # Publicación en Cloudflare
+└── .github/workflows/     # Copia en GitHub Pages
 ```
 
 Cada sección responde una sola pregunta:
@@ -49,6 +50,7 @@ Cada sección responde una sola pregunta:
 | Qué hace | `Hace` |
 | Dónde se instala | `Donde` |
 | Cuánto cuesta | `Precios` |
+| Cómo probarlo | Botón de `Portada` y de `Barra`, que abren la demo web |
 | Cómo pedir una demostración | `Contacto` |
 
 La página es corta a propósito. Lo que no responda una de estas preguntas va dentro de un desplegable, como la comparación de planes.
@@ -75,8 +77,19 @@ Los títulos van en EB Garamond y los textos en Rubik, por ser las más cercanas
 
 El sitio no tiene servidor. El formulario redacta el mensaje y lo abre en el WhatsApp de la persona, que es quien lo envía. El número, el correo, el horario y las oficinas están en `src/data/sitio.ts`.
 
+## Demo web
+
+Los botones «Pruébelo ahora mismo» y «Probar la demo» abren la demo, que vive en otro repositorio. Su dirección está en `src/data/sitio.ts`.
+
 ## Publicación
 
-Cada push a `main` compila y publica el sitio en GitHub Pages con `.github/workflows/publicar.yml`. En **Settings → Pages → Source** debe estar elegido **GitHub Actions**.
+Cada push a `main` publica el sitio en Cloudflare. El proyecto usa:
 
-Con un dominio propio, cambie `site` y deje `base` en `/` dentro de `astro.config.mjs`.
+| Ajuste | Valor |
+| --- | --- |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+
+El `name` de `wrangler.jsonc` debe ser igual al nombre del proyecto en Cloudflare. Con un dominio propio, cambie `site` en `astro.config.mjs`.
+
+`.github/workflows/publicar.yml` mantiene además una copia en GitHub Pages, dentro de `/NotarIACloud/`.

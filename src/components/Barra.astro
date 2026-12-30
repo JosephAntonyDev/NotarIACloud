@@ -1,6 +1,6 @@
 ---
 import Marca from './Marca.astro';
-import { secciones } from '../data/sitio';
+import { demo, secciones } from '../data/sitio';
 ---
 <header class="barra en-guinda">
   <div class="marco">
@@ -8,7 +8,7 @@ import { secciones } from '../data/sitio';
     <nav aria-label="Secciones">
       {secciones.map((s) => <a href={`#${s.id}`}>{s.texto}</a>)}
     </nav>
-    <a class="boton" href="#contacto"><span>Agendar&nbsp;</span>demostración</a>
+    <a class="boton" href={demo} target="_blank" rel="noopener"><span>Probar la&nbsp;</span>demo</a>
   </div>
 </header>
 <script is:inline>document.querySelector('.barra').dataset.portada = '';</script>
@@ -25,8 +25,8 @@ import { secciones } from '../data/sitio';
   nav { transition: translate 0.45s var(--suave); }
   [data-portada] .boton { opacity: 0; visibility: hidden; }
   @media (min-width: 861px) {
-    .boton { width: 214px; }
-    [data-portada] nav { translate: calc(242px + clamp(14px, 1.6vw, 24px)); }
+    .boton { width: 158px; }
+    [data-portada] nav { translate: calc(186px + clamp(14px, 1.6vw, 24px)); }
   }
 
   /* La ruta en pequeño: la línea se pinta hasta donde va la lectura. */

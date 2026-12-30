@@ -1,10 +1,10 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// La landing se publica en https://josephantonydev.github.io/NotarIACloud/.
-// Con dominio propio: cambie `site` y deje `base` en '/'.
+// La landing vive en Cloudflare, en la raíz. La copia de GitHub Pages va dentro
+// de /NotarIACloud. Con dominio propio, cambie solo `site`.
 export default defineConfig({
-  site: 'https://josephantonydev.github.io',
-  base: process.env.NODE_ENV === 'production' ? '/NotarIACloud' : '/',
+  site: 'https://notariacloud.alitzelkokoro.workers.dev',
+  base: process.env.GITHUB_ACTIONS ? '/NotarIACloud' : '/',
   devToolbar: { enabled: false },
 });

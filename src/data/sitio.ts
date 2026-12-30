@@ -6,6 +6,9 @@ export const contacto = {
   oficinas: 'Tuxtla Gutiérrez y Ciudad de México',
 };
 
+// Demo web con datos ficticios (repositorio Notaria_mockup). Con dominio propio, se cambia aquí.
+export const demo = 'https://notaria-mockup.alitzelkokoro.workers.dev';
+
 export const secciones = [
   { id: 'que-hace', texto: 'Qué hace' },
   { id: 'donde', texto: 'Dónde se instala' },

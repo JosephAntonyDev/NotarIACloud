@@ -1,6 +1,6 @@
 ---
 import Marca from './Marca.astro';
-import { contacto, secciones } from '../data/sitio';
+import { contacto, demo, secciones } from '../data/sitio';
 import { sello } from '../lib/sello';
 ---
 <footer class="en-guinda">
@@ -16,6 +16,7 @@ import { sello } from '../lib/sello';
         <ul>
           <li><a href="#inicio">Inicio</a></li>
           {secciones.map((s) => <li><a href={`#${s.id}`}>{s.texto}</a></li>)}
+          <li><a href={demo} target="_blank" rel="noopener">Demo web</a></li>
         </ul>
       </nav>
       <address>
